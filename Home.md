@@ -1,15 +1,15 @@
 Welcome to the ckeditor-rails wiki!
 
-## Customize CKEditor
+## Customizing CKEditor
 
-please refer to these:
+### Documentation
+Please refer to these pages for documentation on customizing CKEditor:
 
 * http://docs.ckeditor.com/#!/guide
 * http://docs.ckeditor.com/#!/api
 
-examples:
-
-Edit `app/assets/javascripts/ckeditor/config.js.coffee` and add a toolbar naming 'Pure'
+### Example
+To add and use a new toolbar named 'Pure', create or edit `app/assets/javascripts/ckeditor/config.js.coffee`  with the following content: (or `config.js` if you're not using coffeescript, in which case you have to translate this to javascript, obviously)
 
 ```coffee-script
 # http://docs.cksource.com/ckeditor_api/symbols/CKEDITOR.config.html#.toolbar_Full
@@ -34,8 +34,17 @@ CKEDITOR.editorConfig = (config) ->
   config.toolbar = 'Pure'
   true
 ```
-## Deal with Rails 3.1 asset pipeline
 
-please refer to these:
+### Caveats
+For at least some people, the custom `config.js` file will not load in development, but once deployed to a staging or production server, it works as intended.
+
+You may be able to work around this issue by setting the following configuration in your `config/environments/development.rb` file
+```
+config.serve_static_assets = false
+```
+
+## Dealing with Rails 3.1 asset pipeline
+
+Please refer to this post:
 
 * http://stackoverflow.com/questions/7914924/integrating-ckeditor-with-rails-3-1-asset-pipline/10304386
