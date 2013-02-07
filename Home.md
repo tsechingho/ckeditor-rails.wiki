@@ -4,6 +4,7 @@ Welcome to the ckeditor-rails wiki!
 
 please refer to these:
 
+* http://docs.ckeditor.com/
 * http://docs.cksource.com/CKEditor_3.x/Developers_Guide
 * http://docs.cksource.com/ckeditor_api
 
