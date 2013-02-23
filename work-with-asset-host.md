@@ -16,9 +16,9 @@ config.action_controller.asset_host = "//d1aar6ipvvlxt7.cloudfront.net"
 
 and it is ok to have fixed asset host for CKEDITOR_BASEPATH.
 
-```ruby
+```erb
 <%
-base_path = ""
+base_path = ''
 base_path << Rails.application.config.action_controller.asset_host
 base_path << Rails.application.config.assets.prefix
 base_path << '/ckeditor/'
@@ -32,7 +32,20 @@ var CKEDITOR_BASEPATH = '<%= base_path %>';
 config.action_controller.asset_host = "http://asset%d.example.com"
 ```
 
-you need to dynamic change assets host by javascript for CKEDITOR.basePath not CKEDITOR_BASEPATH
+You need to dynamic change assets host by javascript for `CKEDITOR.basePath` not CKEDITOR_BASEPATH.
+
+And `basepath.js.erb` should not include `Rails.application.config.action_controller.asset_host`.
+
+```erb
+<%
+base_path = ''
+base_path << Rails.application.config.assets.prefix
+base_path << '/ckeditor/'
+%>
+var CKEDITOR_BASEPATH = '<%= base_path %>';
+```
+
+Otherwise it would produce wrong CKEDITOR_BASEPATH like `http://asset%d.example.com/assets/ckeditor/`
 
 
 also see
