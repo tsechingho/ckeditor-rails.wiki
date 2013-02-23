@@ -26,6 +26,9 @@ base_path << '/ckeditor/'
 var CKEDITOR_BASEPATH = '<%= base_path %>';
 ```
 
+You can create `app/assets/javascripts/ckeditor/basepath.js.erb` to have your own CKEDITOR_BASEPATH.
+
+
 2) If you have dynamic assets hosts, you may have `config/environments/production.rb`
 
 ```ruby
