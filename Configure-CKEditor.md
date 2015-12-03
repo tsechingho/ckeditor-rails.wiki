@@ -37,4 +37,5 @@ For at least some people, the custom `config.js` file will not load in developme
 You may be able to work around this issue by setting the following configuration in your `config/environments/development.rb` file
 ```
 config.serve_static_assets = false
+config.assets.compile = false
 ```
