@@ -35,7 +35,7 @@ CKEDITOR.editorConfig = (config) ->
 For at least some people, the custom `config.js` file will not load in development, but once deployed to a staging or production server, it works as intended.
 
 You may be able to work around this issue by setting the following configuration in your `config/environments/development.rb` file
-```
+```ruby
 config.serve_static_assets = false
 config.assets.compile = false
 ```
